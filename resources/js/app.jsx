@@ -1,14 +1,15 @@
 import "../css/app.css";
+import "../css/suya-site.css";
 // import "../css/main.css";
 import "./bootstrap";
 
 import { createInertiaApp } from "@inertiajs/react";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
 import { createRoot } from "react-dom/client";
-const appName = import.meta.env.VITE_APP_NAME || "Suya Republick";
+const appName = "Suya Republick";
 
 createInertiaApp({
-    title: (title) => `${appName}`,
+    title: (title) => (title ? `${title} · ${appName}` : appName),
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.jsx`,

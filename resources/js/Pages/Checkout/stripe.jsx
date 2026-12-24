@@ -2,6 +2,8 @@ import { Head } from '@inertiajs/react';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import React, { useState } from 'react';
+import SiteLayout from '@/Layouts/SiteLayout';
+import PageHero from '@/Components/PageHero';
 
 const CheckoutForm = () => {
     const stripe = useStripe();
@@ -46,18 +48,27 @@ const StripePage = ({ clientSecret, publicKey }) => {
     const options = { clientSecret };
 
     return (
-        <>
+        <SiteLayout showBasket={false}>
             <Head title="Stripe Payment" />
-            <div className="d-flex min-vh-100 align-items-center justify-content-center bg-light">
-                {clientSecret ? (
-                    <Elements stripe={stripePromise} options={options}>
-                        <CheckoutForm />
-                    </Elements>
-                ) : (
-                    <p className="text-center">Missing payment details.</p>
-                )}
-            </div>
-        </>
+            <PageHero
+                eyebrow="Payment"
+                title="Pay"
+                accent="now."
+                copy="Complete the payment to lock in your order."
+                actions={false}
+            />
+            <section className="page-shell">
+                <div className="panel" style={{ maxWidth: 560, margin: "0 auto" }}>
+                    {clientSecret ? (
+                        <Elements stripe={stripePromise} options={options}>
+                            <CheckoutForm />
+                        </Elements>
+                    ) : (
+                        <p>Missing payment details.</p>
+                    )}
+                </div>
+            </section>
+        </SiteLayout>
     );
 };
 

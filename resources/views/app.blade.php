@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title inertia>{{ config('app.name', 'Laravel') }}</title>
+    <title inertia>{{ config('app.name', 'Suya Republick') }}</title>
     <meta name="description" content="...Bringing the taste of Africa to Manchester">
     <!-- Fonts -->
     <link
@@ -13,6 +13,7 @@
       rel="stylesheet"
     />
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
 
     <link
       href="https://fonts.googleapis.com/css2?family=Creepster&family=DynaPuff:wght@400..700&family=Kavoon&family=Rubik+Wet+Paint&display=swap"

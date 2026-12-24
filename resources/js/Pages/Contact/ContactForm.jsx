@@ -1,75 +1,55 @@
-import React from "react";
-import InputField from "@/Components/InputField";
-import "./contact.css";
-import { useForm } from "@inertiajs/react";
-import { ToastContainer, toast } from "react-toastify";
 import Loader from "@/Components/Loader/Loader";
+
 const ContactForm = ({ data, setData, processing, handleSubmit }) => {
     return (
-        <div className="form-wrapper menu-section">
-            <form className="contact-form">
-                <div className="form-group">
-                    <label htmlFor="firstName">Your Name (required)</label>
-                    <InputField
-                        type="text"
-                        placeholder="Enter first name"
-                        value={data.full_name}
-                        onChangeMethod={(e) =>
-                            setData("full_name", e.target.value)
-                        }
-                    />
-                </div>
+        <form className="contact-form" onSubmit={handleSubmit}>
+            <label htmlFor="full_name">Your name</label>
+            <input
+                id="full_name"
+                type="text"
+                placeholder="Enter your name"
+                value={data.full_name}
+                onChange={(e) => setData("full_name", e.target.value)}
+                required
+            />
 
-                <div className="form-group">
-                    <label htmlFor="email">Email Address (required)</label>
-                    <InputField
-                        type="email"
-                        placeholder="Enter email address"
-                        required
-                        value={data.email}
-                        onChangeMethod={(e) => setData("email", e.target.value)}
-                    />
-                </div>
+            <label htmlFor="email">Email address</label>
+            <input
+                id="email"
+                type="email"
+                placeholder="Enter email address"
+                value={data.email}
+                onChange={(e) => setData("email", e.target.value)}
+                required
+            />
 
-                <div className="form-group">
-                    <label htmlFor="subject">Subject (required)</label>
-                    <InputField
-                        type="text"
-                        placeholder="Subject of the message"
-                        required
-                        value={data.subject}
-                        onChangeMethod={(e) =>
-                            setData("subject", e.target.value)
-                        }
-                    />
-                </div>
+            <label htmlFor="subject">Subject</label>
+            <input
+                id="subject"
+                type="text"
+                placeholder="Subject of the message"
+                value={data.subject}
+                onChange={(e) => setData("subject", e.target.value)}
+                required
+            />
 
-                <div className="form-group">
-                    <label htmlFor="message">Your Message:</label>
-                    <textarea
-                        id="message"
-                        rows="6"
-                        placeholder="Enter your message here..."
-                        value={data.message}
-                        onChange={(e) => setData("message", e.target.value)}
-                    />
-                </div>
+            <label htmlFor="message">Your message</label>
+            <textarea
+                id="message"
+                rows="6"
+                placeholder="Enter your message here..."
+                value={data.message}
+                onChange={(e) => setData("message", e.target.value)}
+            />
 
-                <div className="form-group">
-                    {processing ? (
-                        <Loader />
-                    ) : (
-                        <button
-                            type="submit"
-                            className="submit-btn"
-                            onClick={handleSubmit}
-                        >
-                            Send a Message
-                        </button>
-                    )}
-                </div>
-            </form>
-        </div>
+            {processing ? (
+                <Loader />
+            ) : (
+                <button type="submit" className="site-btn">
+                    Send a message
+                </button>
+            )}
+        </form>
     );
 };
 

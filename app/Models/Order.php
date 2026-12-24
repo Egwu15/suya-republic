@@ -47,9 +47,13 @@ class Order extends Model
             $labels[] = $date->format('F'); // e.g., 'January'
         }
 
+        $monthExpression = DB::connection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y-%m', created_at)"
+            : 'DATE_FORMAT(created_at, "%Y-%m")';
+
         // Fetch sales data from the database
         $monthlySales = self::select(
-            DB::raw('DATE_FORMAT(created_at, "%Y-%m") as month_year'),
+            DB::raw($monthExpression . ' as month_year'),
             DB::raw('SUM(total) as total_sales')
         )
             ->where('created_at', '>=', $startDate)

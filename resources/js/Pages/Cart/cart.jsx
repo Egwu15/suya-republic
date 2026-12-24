@@ -1,47 +1,26 @@
 import { useEffect, useState } from "react";
-import Navbar from "../../components/NavBar/index";
-import Footer from "../../components/Footer/index";
-import "./cart.css";
-import { Link, router, usePage } from "@inertiajs/react";
-import Loader from "@/Components/Loader/Loader";
-import useCartStore from "@/store/Store";
-import { ToastContainer, toast } from "react-toastify";
+import { router } from "@inertiajs/react";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import SiteLayout from "@/Layouts/SiteLayout";
+import PageHero from "@/Components/PageHero";
 import ViewProduct from "@/Components/ViewProduct/ViewProduct";
+import useCartStore from "@/store/Store";
+import { productImage } from "@/utils/productImage";
+
 const Cart = ({ cartAdded, products }) => {
-    const {
-        cartItems,
-        addItem,
-        removeItem,
-        updateItemQuantity,
-        updateItemSpice,
-        calculateTotal,
-    } = useCartStore();
-    const [loading, setLoading] = useState(false);
+    const { cartItems, removeItem, updateItemQuantity, calculateTotal } =
+        useCartStore();
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [showModal, setShowModal] = useState(false);
     const [viewModal, setViewModal] = useState(false);
     const [orderType, setOrderType] = useState("");
-    // Handle opening the modal with the clicked product
-    const handleProductClick = (product) => {
-        setSelectedProduct(product);
-        setViewModal(true);
-    };
-
-    // Handle closing the modal
-    const handleCloseModal = () => {
-        setViewModal(false);
-        setSelectedProduct(null);
-    };
-
-    const [spiceLevels, setSpiceLevels] = useState({});
-    const user = usePage().props.auth.user;
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
     useEffect(() => {
-        // Retrieve the stored value from localStorage
         const storedOrderType = localStorage.getItem("orderType");
         setOrderType(storedOrderType || "collect");
     }, []);
@@ -53,51 +32,10 @@ const Cart = ({ cartAdded, products }) => {
         }
     }, [products, cartAdded]);
 
-    const handleQuantityChange = (id, increment) => {
-        updateItemQuantity(id, increment);
-    };
-
-    const handleRemoveItem = (id) => {
-        removeItem(id);
-    };
-
-    // const handleVarianceChange = (itemId, spice) => {
-    //     updateItemVariance(itemId, spice);
-    // };
-    const handleVarianceChange = (itemId, selectedOption) => {
-        setSpiceLevels((prevSpiceLevels) => ({
-            ...prevSpiceLevels,
-            [itemId]: selectedOption,
-        }));
-    };
-    useEffect(() => {
-        const initialSpiceLevels = cartItems.reduce((acc, item) => {
-            if (item.spice) {
-                acc[item.id] = item.spice;
-            }
-            return acc;
-        }, {});
-        setSpiceLevels(initialSpiceLevels);
-    }, [cartItems]);
-
     const handleCheckout = () => {
-
-        const { guest } = useCartStore.getState();
-
-        // if (guest || user) {
-        //     // If guest exists, navigate to the checkout page
-        //     router.visit("/checkout");
-        // } else
-        console.log(orderType);
         if (orderType === "collect") {
-
             router.visit("/checkout");
-            // Open modal only if orderType is not "collect"
-            // setShowModal(false);
         } else {
-
-
-            // If guest doesn't exist, show the modal
             setShowModal(true);
         }
     };
@@ -111,318 +49,153 @@ const Cart = ({ cartAdded, products }) => {
         window.location.href = "/checkout";
     };
 
-    const onClose = () => {
-        setShowModal(false);
-    };
-
     return (
-        <div>
-            {loading ? (
-                <Loader />
-            ) : (
-                <>
-                    <Navbar />
-                    <section
-                        className="hero-bg d-flex align-items-center "
-                        style={{
-                            height: "400px",
-                        }}
-                    >
-                        <div className="container  text-center">
-                            {/* <Link href="/menu" className="text-decoration-none">
-                                <button className="small-btn">
-                                    <span className="material-symbols-outlined ">
-                                        arrow_back
-                                    </span>
-                                    Back
-                                </button>
-                            </Link> */}
-                        </div>
-                    </section>
-                    <section className="menu-section position-relative">
-                        {/* <div class="overlay"></div> */}
-                        <div className="x p-3">
-                            {" "}
-                            {/* Red background */}
-                            <div className="container">
-                                <div
-                                    className="card mx-auto"
-                                    // style={{ maxWidth: "700px" }}
-                                >
-                                    {/* <div className="card-body"> */}
-                                    <div className="container white-bg py-5">
-                                        <ToastContainer />{" "}
-                                        <div className="row g-4">
-                                            <div className="col-lg-8">
-                                                <h4 className="mb-3">
-                                                    Cart Total
-                                                </h4>
-                                                <p className="mb-4">
-                                                    You have {cartItems.length}{" "}
-                                                    item(s) in your cart
-                                                </p>
-                                                {cartItems.map((item) => (
-                                                    <div
-                                                        key={item.id}
-                                                        className="card p-3 mb-3 shadow-sm"
-                                                    >
-                                                        <div className="d-flex align-items-center gap-3">
-                                                            <img
-                                                                src={`/storage/${item.product_image}`}
-                                                                alt={item.name}
-                                                                className="rounded"
-                                                                style={{
-                                                                    height: "70px",
-                                                                    width: "70px",
-                                                                    objectFit:
-                                                                        "cover",
-                                                                    cursor: "pointer",
-                                                                }}
-                                                                onClick={() =>
-                                                                    handleProductClick(
-                                                                        item
-                                                                    )
-                                                                }
-                                                            />
-                                                            <div className="flex-grow-1">
-                                                                <h6 className="mb-1">
-                                                                    {item?.name}
-                                                                </h6>
-                                                                <p className="mb-1">
-                                                                    £
-                                                                    {item?.price ?? ''}
-                                                                </p>
-                                                            </div>
-                                                            <div className="d-flex align-items-center gap-2">
-                                                                <button
-                                                                    className="btn btn-outline-dark btn-sm"
-                                                                    onClick={() =>
-                                                                        handleQuantityChange(
-                                                                            item.id,
-                                                                            -1
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    –
-                                                                </button>
-                                                                <span>
-                                                                    {
-                                                                        item.quantity
-                                                                    }
-                                                                </span>
-                                                                <button
-                                                                    className="btn btn-outline-dark btn-sm"
-                                                                    onClick={() =>
-                                                                        handleQuantityChange(
-                                                                            item.id,
-                                                                            1
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    +
-                                                                </button>
-                                                                <button
-                                                                    className="btn btn-outline-danger btn-sm"
-                                                                    onClick={() =>
-                                                                        handleRemoveItem(
-                                                                            item.id
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    🗑
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                ))}
-                                                <div className="col-lg-4 d-block d-md-none">
-                                                    <div className="card shadow-sm p-4">
-                                                        <h5 className="fw-bold mb-3">
-                                                            Order Summary
-                                                        </h5>
-                                                        <div className="d-flex justify-content-between mb-2">
-                                                            <span>Order</span>
-                                                            <span>
-                                                                {
-                                                                    cartItems.length
-                                                                }
-                                                                pcs
-                                                            </span>
-                                                        </div>
-                                                        <div className="d-flex justify-content-between mb-2">
-                                                            <span>
-                                                                Subtotal
-                                                            </span>
-                                                            <span>
-                                                                £
-                                                                {Number(
-                                                                    (calculateTotal() ||
-                                                                        0)
-                                                                ).toFixed(2)}
-                                                            </span>
-                                                        </div>
-                                                        <div className="d-flex justify-content-between mb-2">
-                                                            <span>Tax</span>
-                                                            <span>£2.00</span>
-                                                        </div>
-                                                        <div className="d-flex justify-content-between fw-bold border-top pt-2 mt-2">
-                                                            <span>Total</span>
-                                                            <span>
-                                                                £
-                                                                {Number(
-                                                                    calculateTotal() ||
-                                                                        0
-                                                                ).toFixed(2)}
-                                                            </span>
-                                                        </div>
-                                                        <button
-                                                            onClick={
-                                                                handleCheckout
-                                                            }
-                                                            className="btn btn-danger text-white w-100 mt-4"
-                                                            style={{
-                                                                textDecoration:
-                                                                    "none",
-                                                            }}
-                                                            disabled={
-                                                                !cartItems.length
-                                                            }
-                                                        >
-                                                            Proceed to Checkout
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                                {/* <div className="mt-5">
-                                                    <h5>
-                                                        Additional Information
-                                                    </h5>
-                                                    <p>
-                                                        Please fill in the boxes
-                                                        below with correct
-                                                        information.
-                                                    </p>
-                                                    <div className="row g-3">
-                                                        <div className="col-md-6">
-                                                            <input
-                                                                className="form-control"
-                                                                placeholder="First Name"
-                                                            />
-                                                        </div>
-                                                        <div className="col-md-6">
-                                                            <input
-                                                                className="form-control"
-                                                                placeholder="Last Name"
-                                                            />
-                                                        </div>
-                                                        <div className="col-md-6">
-                                                            <input
-                                                                className="form-control"
-                                                                placeholder="Phone Number"
-                                                            />
-                                                        </div>
-                                                        <div className="col-md-6">
-                                                            <input
-                                                                className="form-control"
-                                                                placeholder="Email"
-                                                            />
-                                                        </div>
-                                                        <div className="col-md-6">
-                                                            <input
-                                                                className="form-control"
-                                                                placeholder="Enter Address"
-                                                            />
-                                                        </div>
-                                                        <div className="col-md-6">
-                                                            <input
-                                                                className="form-control"
-                                                                placeholder="Order Note (optional)"
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <div className="form-check mt-3">
-                                                        <input
-                                                            className="form-check-input"
-                                                            type="checkbox"
-                                                            id="extraHotNews"
-                                                        />
-                                                        <label
-                                                            className="form-check-label"
-                                                            htmlFor="extraHotNews"
-                                                        >
-                                                            Want extra hot news?
-                                                            Tick the box
-                                                        </label>
-                                                    </div>
-                                                </div> */}
-                                            </div>
-
-                                            <div className="col-lg-4 d-none d-md-block">
-                                                <div className="card shadow-sm p-4">
-                                                    <h5 className="fw-bold mb-3">
-                                                        Order Summary
-                                                    </h5>
-                                                    <div className="d-flex justify-content-between mb-2">
-                                                        <span>Order</span>
-                                                        <span>
-                                                            {cartItems.length}
-                                                            pcs
-                                                        </span>
-                                                    </div>
-                                                    <div className="d-flex justify-content-between mb-2">
-                                                        <span>Subtotal</span>
-                                                        <span>
-                                                            £
-                                                            {Number(
-                                                                (calculateTotal() ||
-                                                                    0)
-                                                            ).toFixed(2)}
-                                                        </span>
-                                                    </div>
-
-                                                    <div className="d-flex justify-content-between fw-bold border-top pt-2 mt-2">
-                                                        <span>Total</span>
-                                                        <span>
-                                                            £
-                                                            {Number(
-                                                                calculateTotal() ||
-                                                                    0
-                                                            ).toFixed(2)}
-                                                        </span>
-                                                    </div>
-
-                                                    <button
-                                                        onClick={handleCheckout}
-                                                        className="btn btn-danger text-white w-100 mt-4"
-                                                        style={{
-                                                            textDecoration:
-                                                                "none",
-                                                        }}
-                                                        disabled={
-                                                            !cartItems.length
-                                                        }
-                                                    >
-                                                        Proceed to Checkout
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        {viewModal && selectedProduct && (
-                                            <ViewProduct
-                                                show={viewModal}
-                                                product={selectedProduct}
-                                                onClose={handleCloseModal}
-                                            />
-                                        )}
+        <SiteLayout showBasket={false}>
+            <ToastContainer />
+            <PageHero
+                eyebrow="Your bag"
+                title="Ready to"
+                accent="eat."
+                copy="Check the order, then collect from Chester Road or send it out."
+                actions={false}
+            />
+            <section className="page-shell">
+                <div className="cart-layout">
+                    <div>
+                        <h2 className="section-title">
+                            Your <em>bag.</em>
+                        </h2>
+                        <p className="section-lead">
+                            {cartItems.length
+                                ? `${cartItems.length} item${
+                                      cartItems.length === 1 ? "" : "s"
+                                  } ready.`
+                                : "Your bag is empty."}
+                        </p>
+                        {cartItems.length ? (
+                            cartItems.map((item) => (
+                                <article className="cart-item" key={item.id}>
+                                    <img
+                                        src={productImage(item.product_image)}
+                                        alt={item.name}
+                                        onClick={() => {
+                                            setSelectedProduct(item);
+                                            setViewModal(true);
+                                        }}
+                                    />
+                                    <div>
+                                        <h3>{item.name}</h3>
+                                        <p>£{item.price}</p>
                                     </div>
-                                    {/* </div> */}
-                                </div>
+                                    <div className="qty-controls">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                updateItemQuantity(item.id, -1)
+                                            }
+                                        >
+                                            –
+                                        </button>
+                                        <span>{item.quantity}</span>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                updateItemQuantity(item.id, 1)
+                                            }
+                                        >
+                                            +
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="icon-btn"
+                                            onClick={() => removeItem(item.id)}
+                                            aria-label={`Remove ${item.name}`}
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                </article>
+                            ))
+                        ) : (
+                            <div className="empty-state">
+                                No items yet. Head to the menu and add something
+                                hot.
+                            </div>
+                        )}
+                    </div>
+                    <aside className="panel">
+                        <h3>Order summary</h3>
+                        <p>Items · {cartItems.length}</p>
+                        <p>
+                            <strong>
+                                Total · £
+                                {Number(calculateTotal() || 0).toFixed(2)}
+                            </strong>
+                        </p>
+                        <button
+                            type="button"
+                            className="site-btn"
+                            onClick={handleCheckout}
+                            disabled={!cartItems.length}
+                        >
+                            Proceed to checkout
+                        </button>
+                    </aside>
+                </div>
+            </section>
+
+            {showModal && (
+                <div
+                    className="modal fade show"
+                    tabIndex="-1"
+                    style={{
+                        display: "block",
+                        background: "rgba(0, 0, 0, 0.5)",
+                    }}
+                >
+                    <div className="modal-dialog">
+                        <div className="modal-content">
+                            <div className="modal-header">
+                                <h5 className="modal-title">Cart action</h5>
+                                <button
+                                    type="button"
+                                    className="btn-close"
+                                    onClick={() => setShowModal(false)}
+                                ></button>
+                            </div>
+                            <div className="modal-body">
+                                <button
+                                    type="button"
+                                    className="site-btn"
+                                    onClick={handleCollect}
+                                    style={{ width: "100%", marginBottom: 12 }}
+                                >
+                                    I’ll collect
+                                </button>
+                                <button
+                                    type="button"
+                                    className="site-btn"
+                                    onClick={handleDeliverToMe}
+                                    style={{ width: "100%" }}
+                                >
+                                    Deliver to me
+                                </button>
                             </div>
                         </div>
-                    </section>
-                </>
+                    </div>
+                </div>
             )}
-            <Footer />
-        </div>
+            {viewModal && selectedProduct ? (
+                <ViewProduct
+                    show={viewModal}
+                    product={selectedProduct}
+                    onClose={() => {
+                        setViewModal(false);
+                        setSelectedProduct(null);
+                    }}
+                />
+            ) : null}
+        </SiteLayout>
     );
 };
 

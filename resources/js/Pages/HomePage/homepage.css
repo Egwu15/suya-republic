@@ -1,0 +1,1272 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@700&display=swap");
+
+.suya-home {
+    --red: #db141a;
+    --orange: #f15a24;
+    --burgundy: #6e0606;
+    --black: #171313;
+    --cream: #fff5d9;
+    --paper: #f7e9c5;
+    --white: #fffdfa;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--cream);
+    color: var(--black);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+.suya-home *,
+.suya-home *::before,
+.suya-home *::after {
+    box-sizing: border-box;
+}
+
+.suya-home button,
+.suya-home a {
+    font: inherit;
+}
+
+.suya-home button {
+    cursor: pointer;
+}
+
+.suya-home a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.suya-home img {
+    display: block;
+    max-width: 100%;
+}
+
+.suya-home .site-header {
+    min-height: 92px;
+    padding: 10px clamp(18px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+    background: var(--cream);
+    border-bottom: 3px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    animation: home-drop 0.7s var(--ease) both;
+}
+
+.suya-home .brand img {
+    width: 82px;
+    height: 78px;
+    object-fit: contain;
+    transition: transform 0.35s var(--ease);
+}
+
+.suya-home .brand:hover img {
+    transform: rotate(-6deg) scale(1.04);
+}
+
+.suya-home .site-header nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.suya-home .site-header nav a {
+    position: relative;
+}
+
+.suya-home .site-header nav a::after {
+    content: "";
+    position: absolute;
+    height: 7px;
+    left: 0;
+    right: 100%;
+    bottom: -8px;
+    background: var(--orange);
+    transition: right 0.28s var(--ease);
+    transform: rotate(-2deg);
+}
+
+.suya-home .site-header nav a:hover::after {
+    right: 0;
+}
+
+.suya-home .header-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.suya-home .cart-pill {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 2px solid var(--black);
+    background: var(--white);
+    padding: 8px 9px 8px 18px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    font-weight: 800;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.suya-home .cart-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 4px 0 var(--black);
+}
+
+.suya-home .cart-pill b {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+    transition: transform 0.3s var(--ease);
+}
+
+.suya-home .cart-pill:hover b {
+    transform: scale(1.08);
+}
+
+.suya-home .menu-toggle,
+.suya-home .mobile-nav {
+    display: none;
+}
+
+.suya-home .hero {
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    overflow: hidden;
+    position: relative;
+    background: var(--orange);
+    border-bottom: 3px solid var(--black);
+}
+
+.suya-home .hero::before,
+.suya-home .hero::after {
+    content: "";
+    position: absolute;
+    width: 130%;
+    height: 34px;
+    left: -10%;
+    background: var(--cream);
+    z-index: 2;
+    clip-path: polygon(
+        0 40%,
+        5% 65%,
+        10% 32%,
+        15% 70%,
+        21% 42%,
+        27% 67%,
+        34% 35%,
+        41% 60%,
+        47% 33%,
+        53% 72%,
+        61% 41%,
+        67% 63%,
+        74% 31%,
+        81% 64%,
+        88% 36%,
+        94% 70%,
+        100% 40%,
+        100% 100%,
+        0 100%
+    );
+}
+
+.suya-home .hero::before {
+    top: -1px;
+    transform: rotate(180deg);
+}
+
+.suya-home .hero::after {
+    bottom: -1px;
+}
+
+.suya-home .hero-copy {
+    padding: clamp(82px, 8vw, 120px) 30px 70px clamp(24px, 7vw, 102px);
+    position: relative;
+    z-index: 4;
+    animation: home-rise 0.85s var(--ease) both;
+}
+
+.suya-home .eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin: 0 0 20px;
+}
+
+.suya-home .eyebrow::before {
+    content: "✦";
+    margin-right: 8px;
+}
+
+.suya-home .hero h1,
+.suya-home .menu-section h2,
+.suya-home .takeout-strip h2 {
+    font-family: "Archivo Black", sans-serif;
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: -0.065em;
+    margin: 0;
+}
+
+.suya-home .hero h1 {
+    font-size: clamp(68px, 7.8vw, 126px);
+    color: var(--cream);
+    text-shadow: 4px 5px 0 var(--burgundy);
+}
+
+.suya-home .hero h1 em,
+.suya-home .menu-section h2 em,
+.suya-home .takeout-strip h2 em {
+    font-family: "Kalam", cursive;
+    font-style: normal;
+    color: var(--burgundy);
+    text-transform: none;
+    letter-spacing: -0.04em;
+}
+
+.suya-home .hero h1 em {
+    color: var(--burgundy);
+    text-shadow: none;
+    font-size: 0.72em;
+    display: inline-block;
+    animation: home-script 0.9s 0.18s var(--ease) both;
+}
+
+.suya-home .intro {
+    max-width: 570px;
+    font-size: clamp(16px, 1.4vw, 21px);
+    line-height: 1.55;
+    font-weight: 600;
+}
+
+.suya-home .service-picker {
+    width: max-content;
+    display: flex;
+    padding: 5px;
+    border: 2px solid var(--black);
+    border-radius: 999px;
+    background: rgba(255, 245, 217, 0.4);
+    margin: 28px 0 18px;
+}
+
+.suya-home .service-picker button {
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-weight: 800;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease),
+        transform 0.25s var(--ease);
+}
+
+.suya-home .service-picker button.active {
+    background: var(--black);
+    color: var(--cream);
+}
+
+.suya-home .primary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--red);
+    color: white;
+    border: 2px solid var(--black);
+    box-shadow: 5px 5px 0 var(--black);
+    padding: 17px 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.suya-home .primary-cta:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--black);
+}
+
+.suya-home .primary-cta span {
+    font-size: 20px;
+    transition: transform 0.22s var(--ease);
+}
+
+.suya-home .primary-cta:hover span {
+    transform: translate(3px, -3px);
+}
+
+.suya-home .hero-copy small {
+    display: block;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+.suya-home .hero-food {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 620px;
+    padding: 80px 54px;
+}
+
+.suya-home .sunburst {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        var(--cream) 0deg 8deg,
+        transparent 8deg 17deg
+    );
+    opacity: 0.75;
+    animation: home-spin 48s linear infinite;
+}
+
+.suya-home .food-frame {
+    position: relative;
+    width: min(82%, 540px);
+    aspect-ratio: 1 / 1;
+    padding: 13px;
+    background: var(--cream);
+    border: 3px solid var(--black);
+    transform: rotate(3deg);
+    box-shadow: 14px 16px 0 var(--burgundy);
+    clip-path: polygon(2% 3%, 97% 0, 100% 96%, 3% 100%, 0 52%);
+    animation: home-frame 0.95s 0.12s var(--ease) both;
+}
+
+.suya-home .food-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+}
+
+.suya-home .food-frame:hover img {
+    transform: scale(1.04);
+}
+
+.suya-home .food-sticker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    text-align: center;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    border: 3px solid var(--black);
+}
+
+.suya-home .sticker-hot {
+    background: var(--red);
+    color: white;
+    top: 110px;
+    right: 35px;
+    transform: rotate(10deg);
+    animation: home-float 4.6s ease-in-out infinite;
+}
+
+.suya-home .sticker-yaji {
+    background: var(--cream);
+    color: var(--burgundy);
+    bottom: 95px;
+    left: 15px;
+    transform: rotate(-12deg);
+    animation: home-float 5.2s 0.4s ease-in-out infinite reverse;
+}
+
+.suya-home .pepper {
+    position: absolute;
+    z-index: 5;
+    font-size: 32px;
+    color: var(--cream);
+    animation: home-twinkle 3.4s ease-in-out infinite;
+}
+
+.suya-home .pepper-one {
+    left: 48%;
+    top: 42px;
+    transform: rotate(12deg);
+}
+
+.suya-home .pepper-two {
+    left: 43%;
+    bottom: 50px;
+    color: var(--red);
+}
+
+.suya-home .pepper-three {
+    left: 16px;
+    top: 130px;
+    color: var(--burgundy);
+}
+
+.suya-home .ticker {
+    overflow: hidden;
+    background: var(--burgundy);
+    color: var(--cream);
+    border-bottom: 3px solid var(--black);
+    padding: 13px 0;
+    white-space: nowrap;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+}
+
+.suya-home .ticker div {
+    min-width: max-content;
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+}
+
+.suya-home .ticker span {
+    color: var(--orange);
+    margin: 0 24px;
+}
+
+.suya-home .menu-section {
+    padding: 82px clamp(20px, 6vw, 88px) 92px;
+    background: var(--cream);
+    position: relative;
+}
+
+.suya-home .menu-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.09;
+    background-image: radial-gradient(var(--red) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.suya-home .section-heading,
+.suya-home .category-tabs,
+.suya-home .menu-grid,
+.suya-home .full-menu-link {
+    position: relative;
+    z-index: 1;
+}
+
+.suya-home .section-heading {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 480px);
+    align-items: end;
+    gap: 30px;
+}
+
+.suya-home .eyebrow.dark {
+    color: var(--red);
+}
+
+.suya-home .menu-section h2 {
+    font-size: clamp(52px, 6vw, 92px);
+}
+
+.suya-home .menu-section h2 em {
+    color: var(--red);
+}
+
+.suya-home .section-heading > p {
+    line-height: 1.7;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.suya-home .category-tabs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 30px 0 26px;
+    scrollbar-width: none;
+}
+
+.suya-home .category-tabs button {
+    flex: 0 0 auto;
+    border: 2px solid var(--black);
+    background: var(--white);
+    border-radius: 999px;
+    padding: 11px 22px;
+    font-weight: 900;
+    box-shadow: 3px 3px 0 var(--black);
+    transition: transform 0.22s var(--ease), background 0.22s var(--ease),
+        color 0.22s var(--ease);
+}
+
+.suya-home .category-tabs button.active {
+    background: var(--red);
+    color: white;
+    transform: rotate(-2deg);
+}
+
+.suya-home .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.suya-home .menu-card {
+    border: 3px solid var(--black);
+    background: var(--white);
+    box-shadow: 7px 8px 0 var(--black);
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.suya-home .menu-card:hover {
+    transform: translateY(-5px) rotate(-0.4deg);
+    box-shadow: 10px 13px 0 var(--black);
+}
+
+.suya-home .card-2 {
+    transform: rotate(1deg);
+    background: #ffe1cf;
+}
+
+.suya-home .card-3 {
+    transform: rotate(-1deg);
+    background: #f5d6d6;
+}
+
+.suya-home .card-2:hover,
+.suya-home .card-3:hover {
+    transform: translateY(-5px) rotate(-0.4deg);
+}
+
+.suya-home .menu-card.is-added {
+    animation: home-pop 0.45s var(--ease);
+}
+
+.suya-home .menu-photo {
+    height: 270px;
+    position: relative;
+    border-bottom: 3px solid var(--black);
+    overflow: hidden;
+}
+
+.suya-home .menu-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease);
+}
+
+.suya-home .menu-card:hover .menu-photo img {
+    transform: scale(1.045);
+}
+
+.suya-home .menu-badge {
+    position: absolute;
+    z-index: 2;
+    top: 13px;
+    left: 13px;
+    background: var(--cream);
+    border: 2px solid var(--black);
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-family: "Kalam", cursive;
+    font-weight: 700;
+    transform: rotate(-3deg);
+}
+
+.suya-home .menu-info {
+    min-height: 220px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.suya-home .menu-info h3 {
+    margin: 0 0 8px;
+    font-family: "Archivo Black", sans-serif;
+    text-transform: uppercase;
+    font-size: 24px;
+    letter-spacing: -0.04em;
+}
+
+.suya-home .menu-info p {
+    margin: 0;
+    color: #5b4b45;
+    line-height: 1.45;
+}
+
+.suya-home .menu-action {
+    margin-top: 24px;
+    padding-top: 17px;
+    border-top: 2px dashed var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.suya-home .menu-action strong {
+    font-family: "Archivo Black", sans-serif;
+    font-size: 22px;
+}
+
+.suya-home .menu-action button {
+    border: 2px solid var(--black);
+    background: var(--orange);
+    padding: 10px 12px 10px 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.suya-home .menu-action button:hover {
+    transform: translateY(-2px);
+    background: #ff6a35;
+}
+
+.suya-home .menu-action button.is-added {
+    background: var(--red);
+    color: white;
+    padding: 10px 16px;
+}
+
+.suya-home .menu-action button.is-added:hover {
+    background: #c41218;
+}
+
+.suya-home .menu-action button span {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--black);
+    color: white;
+}
+
+.suya-home .full-menu-link {
+    width: max-content;
+    margin: 44px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--burgundy);
+    color: white;
+    border: 3px solid var(--black);
+    box-shadow: 6px 6px 0 var(--orange);
+    padding: 16px 25px;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.suya-home .full-menu-link:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--orange);
+}
+
+.suya-home .takeout-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--red);
+    color: white;
+    border-top: 3px solid var(--black);
+    border-bottom: 3px solid var(--black);
+    min-height: 470px;
+}
+
+.suya-home .takeout-copy {
+    padding: 70px clamp(30px, 7vw, 110px);
+    align-self: center;
+}
+
+.suya-home .takeout-strip h2 {
+    font-size: clamp(58px, 6vw, 96px);
+}
+
+.suya-home .takeout-strip h2 em {
+    color: var(--cream);
+}
+
+.suya-home .takeout-copy > p:not(.eyebrow) {
+    max-width: 530px;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+.suya-home .takeout-copy a {
+    display: inline-flex;
+    margin-top: 16px;
+    background: var(--cream);
+    color: var(--burgundy);
+    border: 2px solid var(--black);
+    box-shadow: 5px 5px 0 var(--black);
+    padding: 14px 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    gap: 20px;
+    transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.suya-home .takeout-copy a:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--black);
+}
+
+.suya-home .takeout-visual {
+    min-height: 470px;
+    position: relative;
+    overflow: hidden;
+    border-left: 3px solid var(--black);
+    background: var(--orange);
+}
+
+.suya-home .takeout-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+}
+
+.suya-home .takeout-strip:hover .takeout-visual img {
+    transform: scale(1.04);
+}
+
+.suya-home .takeout-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 15px var(--orange);
+    pointer-events: none;
+}
+
+.suya-home .takeout-visual span {
+    position: absolute;
+    right: 34px;
+    top: 35px;
+    width: 128px;
+    height: 128px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 3px solid var(--black);
+    background: var(--cream);
+    color: var(--burgundy);
+    font-family: "Archivo Black", sans-serif;
+    font-size: 20px;
+    line-height: 0.9;
+    text-align: center;
+    transform: rotate(9deg);
+    z-index: 2;
+    animation: home-float 5s ease-in-out infinite;
+}
+
+.suya-home footer {
+    background: var(--black);
+    color: var(--cream);
+    padding: 58px clamp(24px, 6vw, 88px) 24px;
+    display: grid;
+    grid-template-columns: 150px 1fr auto;
+    gap: 40px;
+    align-items: center;
+}
+
+.suya-home footer > img {
+    width: 124px;
+    filter: drop-shadow(0 3px 0 white);
+}
+
+.suya-home .footer-label {
+    color: var(--orange);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+}
+
+.suya-home footer h2 {
+    font-family: "Archivo Black", sans-serif;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin: 0;
+    font-size: clamp(23px, 3vw, 42px);
+}
+
+.suya-home .footer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.suya-home .footer-actions a {
+    border-bottom: 1px solid var(--cream);
+    padding: 8px 0;
+    font-weight: 800;
+    transition: color 0.2s var(--ease), padding-left 0.2s var(--ease);
+}
+
+.suya-home .footer-actions a:hover {
+    color: var(--orange);
+    padding-left: 6px;
+}
+
+.suya-home .copyright {
+    grid-column: 1 / -1;
+    margin: 25px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #554a47;
+    color: #bcb0aa;
+    font-size: 12px;
+}
+
+.suya-home .mobile-basket {
+    display: none;
+}
+
+.suya-home [data-home-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.suya-home [data-home-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes ticker {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes home-rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes home-drop {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes home-script {
+    from {
+        opacity: 0;
+        transform: translateY(12px) rotate(-4deg);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes home-frame {
+    from {
+        opacity: 0;
+        transform: rotate(8deg) translateY(24px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes home-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes home-float {
+    0%,
+    100% {
+        transform: rotate(10deg) translateY(0);
+    }
+    50% {
+        transform: rotate(6deg) translateY(-8px);
+    }
+}
+
+@keyframes home-twinkle {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(1) rotate(12deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.12) rotate(18deg);
+    }
+}
+
+@keyframes home-pop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.025);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 980px) {
+    .suya-home .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .suya-home .hero-copy {
+        padding-bottom: 20px;
+    }
+
+    .suya-home .hero-food {
+        min-height: 530px;
+        padding-top: 35px;
+    }
+
+    .suya-home .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .suya-home .section-heading {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 1100px) {
+    .suya-home .site-header {
+        min-height: 78px;
+        padding: 6px 14px;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+
+    .suya-home .site-header nav,
+    .suya-home .header-btn {
+        display: none;
+    }
+
+    .suya-home .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 10px 9px;
+        border: 2px solid var(--black);
+        background: var(--white);
+        box-shadow: 3px 3px 0 var(--black);
+    }
+
+    .suya-home .menu-toggle span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: var(--black);
+        transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
+    }
+
+    .suya-home .menu-toggle.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .suya-home .menu-toggle.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .suya-home .menu-toggle.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .suya-home .mobile-nav {
+        display: grid;
+        gap: 12px;
+        padding: 16px 18px 20px;
+        background: var(--cream);
+        border-bottom: 3px solid var(--black);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+}
+
+@media (max-width: 680px) {
+    .suya-home .site-header {
+        min-height: 78px;
+        padding: 6px 14px;
+        grid-template-columns: 1fr auto;
+    }
+
+    .suya-home .brand img {
+        width: 69px;
+        height: 65px;
+    }
+
+    .suya-home .site-header nav {
+        display: none;
+    }
+
+    .suya-home .mobile-nav {
+        display: grid;
+        gap: 12px;
+        padding: 16px 18px 20px;
+        background: var(--cream);
+        border-bottom: 3px solid var(--black);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        animation: home-drop 0.3s var(--ease) both;
+    }
+
+    .suya-home .cart-pill {
+        font-size: 12px;
+    }
+
+    .suya-home .hero {
+        min-height: auto;
+    }
+
+    .suya-home .hero-copy {
+        padding: 64px 20px 20px;
+    }
+
+    .suya-home .hero h1 {
+        font-size: clamp(58px, 17vw, 78px);
+    }
+
+    .suya-home .hero h1 em {
+        font-size: 0.67em;
+    }
+
+    .suya-home .intro {
+        font-size: 16px;
+    }
+
+    .suya-home .service-picker {
+        width: 100%;
+    }
+
+    .suya-home .service-picker button {
+        flex: 1;
+        padding-inline: 12px;
+    }
+
+    .suya-home .primary-cta {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .suya-home .hero-food {
+        min-height: 430px;
+        padding: 34px 35px 70px;
+    }
+
+    .suya-home .food-frame {
+        width: 86%;
+        box-shadow: 9px 11px 0 var(--burgundy);
+    }
+
+    .suya-home .sunburst {
+        width: 440px;
+        height: 440px;
+    }
+
+    .suya-home .food-sticker {
+        width: 78px;
+        height: 78px;
+        font-size: 12px;
+    }
+
+    .suya-home .sticker-hot {
+        top: 42px;
+        right: 18px;
+    }
+
+    .suya-home .sticker-yaji {
+        bottom: 58px;
+        left: 15px;
+    }
+
+    .suya-home .ticker {
+        font-size: 14px;
+    }
+
+    .suya-home .menu-section {
+        padding: 60px 16px 70px;
+    }
+
+    .suya-home .menu-section h2 {
+        font-size: 52px;
+    }
+
+    .suya-home .section-heading > p {
+        font-size: 14px;
+    }
+
+    .suya-home .category-tabs {
+        margin-right: -16px;
+    }
+
+    .suya-home .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .suya-home .menu-card,
+    .suya-home .card-2,
+    .suya-home .card-3 {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        transform: none;
+        box-shadow: 5px 6px 0 var(--black);
+    }
+
+    .suya-home .menu-photo {
+        height: 100%;
+        min-height: 230px;
+        border-bottom: 0;
+        border-right: 3px solid var(--black);
+    }
+
+    .suya-home .menu-info {
+        min-height: 230px;
+        padding: 15px;
+    }
+
+    .suya-home .menu-info h3 {
+        font-size: 19px;
+    }
+
+    .suya-home .menu-info p {
+        font-size: 12px;
+    }
+
+    .suya-home .menu-action {
+        align-items: flex-end;
+    }
+
+    .suya-home .menu-action strong {
+        font-size: 16px;
+    }
+
+    .suya-home .menu-action button {
+        padding: 7px 8px 7px 10px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .suya-home .menu-action button span {
+        width: 21px;
+        height: 21px;
+    }
+
+    .suya-home .menu-badge {
+        font-size: 11px;
+        left: 7px;
+        top: 7px;
+    }
+
+    .suya-home .full-menu-link {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .suya-home .takeout-strip {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .suya-home .takeout-copy {
+        padding: 58px 20px;
+    }
+
+    .suya-home .takeout-strip h2 {
+        font-size: 60px;
+    }
+
+    .suya-home .takeout-visual {
+        min-height: 350px;
+        border-left: 0;
+        border-top: 3px solid var(--black);
+    }
+
+    .suya-home footer {
+        grid-template-columns: 84px 1fr;
+        padding: 42px 20px 100px;
+        gap: 20px;
+    }
+
+    .suya-home footer > img {
+        width: 80px;
+    }
+
+    .suya-home .footer-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .suya-home .mobile-basket {
+        position: fixed;
+        z-index: 50;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+        display: flex;
+        justify-content: space-between;
+        border: 2px solid var(--black);
+        background: var(--red);
+        color: white;
+        box-shadow: 4px 5px 0 var(--black);
+        padding: 16px 18px;
+        font-weight: 900;
+        animation: home-rise 0.4s var(--ease) both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .suya-home *,
+    .suya-home *::before,
+    .suya-home *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .suya-home [data-home-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}
