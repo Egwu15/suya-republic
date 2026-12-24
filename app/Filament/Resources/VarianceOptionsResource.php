@@ -18,7 +18,9 @@ class VarianceOptionsResource extends Resource
 {
     protected static ?string $model = VarianceOptions::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-list-bullet';
+
+    protected static ?string $navigationGroup = 'Product Management';
 
     public static function form(Form $form): Form
     {

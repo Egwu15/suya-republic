@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../../components/NavBar/index";
-import Footer from "../../components/Footer/index";
+import SiteLayout from "@/Layouts/SiteLayout";
+import PageHero from "@/Components/PageHero";
 import "./checkout.css";
 import InputField from "@/Components/InputField";
 import { Link, router, usePage } from "@inertiajs/react";
@@ -133,31 +133,19 @@ const Checkout = ({payment}) => {
     };
 
     return (
-        <div>
-            <Navbar />
-
-            <section
-                className="hero-bg d-flex align-items-center "
-                style={{
-                    height: "400px",
-                }}
-            >
-                <div className="container  text-center">
-                    <Link href="/cart" className="text-decoration-none">
-                        <button className="small-btn">
-                            <span className="material-symbols-outlined ">
-                                arrow_back
-                            </span>
-                            Back
-                        </button>
-                    </Link>
-                </div>
-            </section>
+        <SiteLayout showBasket={false}>
+            <PageHero
+                eyebrow="Almost there"
+                title="Check"
+                accent="out."
+                copy="Add your details and we’ll get the order moving."
+                actions={false}
+            />
             <ToastContainer />
 
             {/* Notice Section */}
 
-            <section className="menu-section position-relative">
+            <section className="page-shell">
                 {/* <div class="overlay"></div> */}
                 <div className="x min-vh-100 p-3">
                     {" "}
@@ -673,8 +661,7 @@ const Checkout = ({payment}) => {
                     </div>
                 </div>
             </section>
-            <Footer />
-        </div>
+        </SiteLayout>
     );
 };
 

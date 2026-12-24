@@ -10,6 +10,8 @@ class SaleChart extends ChartWidget
     protected static ?string $heading = 'Sales Overview';
     protected static ?int $sort = 2;
 
+    protected static bool $isLazy = false;
+
     protected function getData(): array
     {
         $salesData = Order::getMonthlySales();
@@ -19,8 +21,10 @@ class SaleChart extends ChartWidget
                 [
                     'label' => 'Sales',
                     'data' => $salesData['data'],
-                    'borderColor' => 'rgba(75, 192, 192, 1)',
-                    'backgroundColor' => 'rgba(75, 192, 192, 0.2)',
+                    'borderColor' => '#db141a',
+                    'backgroundColor' => 'rgba(219, 20, 26, 0.16)',
+                    'tension' => 0.35,
+                    'fill' => true,
                 ],
             ],
             'labels' => $salesData['labels'],

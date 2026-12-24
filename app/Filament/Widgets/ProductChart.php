@@ -11,6 +11,8 @@ class ProductChart extends ChartWidget
     protected static ?string $heading = 'Top 3 Products';
     protected static ?int $sort = 2;
 
+    protected static bool $isLazy = false;
+
     protected function getData(): array
     {
         $topProducts = OrderItem::query()
@@ -27,14 +29,14 @@ class ProductChart extends ChartWidget
                     'label' => 'Quantity Sold',
                     'data' => $topProducts->pluck('total_quantity')->toArray(),
                     'backgroundColor' => [
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
+                        '#db141a',
+                        '#f15a24',
+                        '#6e0606',
                     ],
                     'borderColor' => [
-                        'rgba(255, 99, 132, 1)',
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
+                        '#171313',
+                        '#171313',
+                        '#171313',
                     ],
                     'borderWidth' => 1,
                 ],

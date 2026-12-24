@@ -14,7 +14,9 @@ class ReceiptMailResource extends Resource
 {
     protected static ?string $model = ReceiptMail::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-envelope';
+
+    protected static ?string $navigationGroup = 'Service';
 
     public static function form(Form $form): Form
     {

@@ -1,101 +1,121 @@
-import Navbar from "../../components/NavBar/index";
-import Footer from "../../components/Footer/index";
+import { useMemo, useState } from "react";
+import SiteLayout from "@/Layouts/SiteLayout";
+import PageHero from "@/Components/PageHero";
+import ProductModal from "@/Components/ProductModal/ProductModal";
 import useCartStore from "@/store/Store";
-import "./menu.css";
-import { useState } from "react";
-import ProductList from "./ProductList";
-import MobileCategoryScroll from "@/Components/MobileCategoryScroll";
-import { Link } from "@inertiajs/react";
-// import Hero from "@/Components/Hero/Hero";
-import Button from "../../Components/Button";
-import "../../Components/Hero/index.css";
+import { productImage } from "@/utils/productImage";
 
-const OurMenu = ({ products, categories }) => {
+const OurMenu = ({ products = [], categories = {} }) => {
     const { cartItems, addItem, removeItem } = useCartStore();
     const [selectedProduct, setSelectedProduct] = useState(null);
-    const [showModal, setShowModal] = useState(false);
-    console.log("newcategories", categories);
-    console.log("products", products);
+    const [activeCategory, setActiveCategory] = useState("all");
 
-    const handleProductClick = (product) => {
-        setSelectedProduct(product);
-        setShowModal(true);
-    };
+    const categoryList = categories?.data || [];
 
-    const handleCloseModal = () => {
-        setShowModal(false);
-        setSelectedProduct(null);
-    };
+    const visibleProducts = useMemo(() => {
+        if (activeCategory === "all") {
+            return products;
+        }
+        return products.filter(
+            (product) => String(product.category_id) === String(activeCategory)
+        );
+    }, [activeCategory, products]);
 
-    const toggleItemSelection = (id, product) => {
-        const isSelected = cartItems.some((item) => item.id === id);
-        isSelected ? removeItem(id) : addItem(product);
+    const toggleItem = (product) => {
+        const selected = cartItems.some((item) => item.id === product.id);
+        selected ? removeItem(product.id) : addItem(product);
     };
 
     return (
-        <div>
-            <div
-                className="hero-bg text-white text-center d-flex flex-column justify-content-center align-items-center "
-                style={{
-                    height: "500px",
-                }}
-            >
-                <Navbar />
-                <div className="hero-overlay" />
-                <div className="hero-content">
-                    <h2 className="sub-heading  text-warning ">
-                        {"Choose your favorite"}
-                    </h2>
-                    <h2 className="gro-bold-heading-pages text-white p-5">
-                        {"Tasty Menu"}
-                    </h2>
-                    <div className="d-md-flex d-block gap-md-3 gap-4 d-flex flex-column flex-md-row my-5 justify-content-center ">
-                        <Link
-                            href="/order-online"
-                            style={{
-                                marginLeft: ".5rem",
-                                marginBottom: "1rem",
-                            }}
+        <SiteLayout>
+            <PageHero
+                eyebrow="Straight from the grill"
+                title="Pick your"
+                accent="favourite."
+                copy="Charcoal suya, Lagos shawarma and proper sides. Add what you want, then check out from your bag."
+            />
+            <section className="page-shell">
+                <h2 className="section-title">
+                    Full <em>menu.</em>
+                </h2>
+                <div className="category-tabs" role="tablist" aria-label="Menu categories">
+                    <button
+                        type="button"
+                        className={activeCategory === "all" ? "active" : ""}
+                        onClick={() => setActiveCategory("all")}
+                    >
+                        All
+                    </button>
+                    {categoryList.map((category) => (
+                        <button
+                            type="button"
+                            key={category.id}
+                            className={
+                                String(activeCategory) === String(category.id)
+                                    ? "active"
+                                    : ""
+                            }
+                            onClick={() => setActiveCategory(category.id)}
                         >
-                            <Button text="ORDER ONLINE" type="button" />
-                        </Link>
-                        <Link
-                            href="/order-online"
-                            style={{ marginLeft: ".5rem" }}
-                        >
-                            <Button
-                                text="PICKUP IN STORE"
-                                type="button"
-                                className="Button_Wrap_secondary"
-                            />
-                        </Link>
-                    </div>
+                            {category.name}
+                        </button>
+                    ))}
                 </div>
-            </div>
 
-            <section className="menu-section">
-                <div className="container">
-                    <div className="row pt-5">
-                        <div className="col-md-12 pt-4">
-                            <h2
-                                className="text-center text-white mb-4 py-4"
-                                style={{
-                                    fontFamily: "Poppins, sans-serif",
-                                    fontWeight: 800
-                                }}
-                            >
-                                OUR TASTY MENU
-                            </h2>
-                            <MobileCategoryScroll categories={categories} />
-                        </div>
-
-                        <ProductList products={products} />
+                {visibleProducts.length ? (
+                    <div className="menu-grid">
+                        {visibleProducts.map((product) => {
+                            const selected = cartItems.some(
+                                (item) => item.id === product.id
+                            );
+                            return (
+                                <article className="menu-card" key={product.id}>
+                                    <div
+                                        className="menu-photo"
+                                        onClick={() => setSelectedProduct(product)}
+                                    >
+                                        <img
+                                            src={productImage(product.product_image)}
+                                            alt={product.name}
+                                        />
+                                    </div>
+                                    <div className="menu-info">
+                                        <div>
+                                            <h3>{product.name}</h3>
+                                            <p>
+                                                {product.description ||
+                                                    "Fresh from the charcoal, packed and ready to go."}
+                                            </p>
+                                        </div>
+                                        <div className="menu-action">
+                                            <strong>
+                                                £{Number(product.price || 0).toFixed(2)}
+                                            </strong>
+                                            <button
+                                                type="button"
+                                                className={selected ? "is-added" : ""}
+                                                onClick={() => toggleItem(product)}
+                                            >
+                                                {selected ? "Remove" : "Add +"}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            );
+                        })}
                     </div>
-                </div>
+                ) : (
+                    <div className="empty-state">No items in this category yet.</div>
+                )}
             </section>
-
-            <Footer />
-        </div>
+            {selectedProduct ? (
+                <ProductModal
+                    show={Boolean(selectedProduct)}
+                    product={selectedProduct}
+                    onClose={() => setSelectedProduct(null)}
+                />
+            ) : null}
+        </SiteLayout>
     );
 };
 
