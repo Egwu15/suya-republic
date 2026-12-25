@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@inertiajs/react";
 import SiteHeader from "@/Components/SiteHeader";
 import SiteFooter from "@/Components/SiteFooter";
+import SitePopup from "@/Components/SitePopup";
 import useCartStore from "@/store/Store";
 import "../../css/suya-site.css";
 
@@ -31,6 +32,7 @@ const SiteLayout = ({ children, showBasket = true }) => {
                     <strong>Continue →</strong>
                 </Link>
             ) : null}
+            <SitePopup />
         </div>
     );
 };

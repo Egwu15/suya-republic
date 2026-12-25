@@ -1,1 +1,0 @@
-import{j as s}from"./app-X2mVD4dJ.js";import{S as t}from"./SiteLayout-BVaxf2rX.js";function r({children:e}){return s.jsx(t,{children:s.jsx("section",{className:"page-shell",children:s.jsx("div",{className:"panel",style:{maxWidth:520,margin:"0 auto"},children:e})})})}export{r as G};
