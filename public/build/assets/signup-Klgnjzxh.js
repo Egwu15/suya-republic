@@ -1,1 +1,0 @@
-import{j as r}from"./app-X2mVD4dJ.js";import t from"./Register-CCzcEapv.js";import"./InputError-Do5xTMEI.js";import"./SiteLayout-BVaxf2rX.js";import"./index-BU5QnHfz.js";import"./Store-nMGKN8JZ.js";import"./eye-CV2PQdnL.js";import"./createLucideIcon-B434PNre.js";function x(){return r.jsx("div",{children:r.jsx(t,{})})}export{x as default};

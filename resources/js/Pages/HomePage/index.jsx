@@ -3,6 +3,7 @@ import { Link } from "@inertiajs/react";
 import useCartStore from "@/store/Store";
 import SiteHeader from "@/Components/SiteHeader";
 import SiteFooter from "@/Components/SiteFooter";
+import SitePopup from "@/Components/SitePopup";
 import "../../../css/suya-site.css";
 import "./homepage.css";
 
@@ -450,6 +451,7 @@ export const HomeComponent = ({ products = [], categories = {} }) => {
                     <strong>Continue →</strong>
                 </Link>
             )}
+            <SitePopup />
         </main>
     );
 };

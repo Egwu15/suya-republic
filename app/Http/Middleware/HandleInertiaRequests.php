@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SitePopup;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -34,6 +36,17 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'sitePopups' => function () {
+                if (! Schema::hasTable('site_popups')) {
+                    return [];
+                }
+
+                return SitePopup::activeNow()
+                    ->get()
+                    ->map(fn (SitePopup $popup) => $popup->toPublicArray())
+                    ->values()
+                    ->all();
+            },
         ];
     }
 }
